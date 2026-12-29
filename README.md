@@ -1,70 +1,109 @@
-# DROPPER 2.2: вихідний код
+<p><img src="docs/icon.png" width="96" height="96" alt=""></p>
 
-Файли між iPhone/Android і комп’ютером з Windows 10 чи 11 (64-розрядною). Раніше програма називалася «Крапля», потім FLIQ, тому всередині досі трапляються `kraplia` і `app.kraplia`: це давні внутрішні назви, від них залежать налаштування користувачів.
+# DROPPER
 
-DROPPER – невеликий вебсервер у домашній мережі. Телефон відкриває його сторінку за QR-кодом, застосунок на телефоні не потрібен. Вікно на комп’ютері – сторінка на Svelte у Microsoft Edge WebView2, решта – Rust і Tauri 2.
+**English** | [Українська](README.uk.md)
 
-## Як зібрати
+Files between iPhone or Android and your computer. Point the phone’s camera at the QR code, and photos, videos and documents travel over your own Wi-Fi. There is nothing to install on the phone.
 
-Збирається на Linux одразу для Windows. Перевірено на Ubuntu 24.04 з Rust 1.100, Node.js 22 і NSIS 3.09. Rust ставить [rustup](https://rustup.rs), Node.js береться з [nodejs.org](https://nodejs.org). На комп’ютері з Windows те саме має працювати в Ubuntu 24.04 усередині WSL, але там ще не пробували.
+### [Download DROPPER-Setup.exe](https://logo-ua.github.io/dropper/download/DROPPER-Setup.exe)
+
+Version 2.2.0, 4.4 MB. Windows 10 and 11, 64-bit.<br>
+Website with a live demo: **[logo-ua.github.io/dropper](https://logo-ua.github.io/dropper/)**
+
+[![DROPPER: files between your phone and Windows](docs/shots/scan-en.webp)](https://logo-ua.github.io/dropper/)
+
+## Installing
+
+1. **Open DROPPER-Setup.exe.** Windows may say that it does not know the publisher, because the installer has no paid signature. Press “More info”, then “Run anyway”.
+2. **Press Install.** Choose a language and press the one big button. Windows will ask for administrator rights: the installer adds a firewall rule that lets in only devices of your own network.
+3. **Point the camera at the code.** Open DROPPER and scan the code with the phone. If the phone asks about the local network, allow it.
+
+If the browser refuses to keep an `.exe` file, take [the same installer in a ZIP archive](https://logo-ua.github.io/dropper/download/DROPPER-Setup.zip).
+
+## What it can do
+
+- **No app on the phone.** The page works in the browser of an iPhone or Android. Put it on the Home Screen, and next time you will not need the code.
+- **Whole folders.** A folder from the computer arrives on the phone as one ZIP archive.
+- **A lost connection.** If it breaks while the phone is sending, the file goes on from where it stopped.
+- **Only those you let in.** The address in the code is secret. Replace the code, and phones with the old one lose access.
+- **Straight from Explorer.** Right-click a file and choose “Send to”, then DROPPER.
+
+## What goes online
+
+Files go straight from one device to the other and never leave your network. There is no cloud and no account. Inside the network the connection is not encrypted, so use DROPPER at home rather than on public Wi-Fi.
+
+Made by [Gamer Centre](https://logo.ua). News: [t.me/Gamer_Centre](https://t.me/Gamer_Centre).
+
+iPhone is a trademark of Apple Inc., Android is a trademark of Google LLC. DROPPER is not affiliated with them.
+
+## Source code
+
+DROPPER is a small web server inside the home network. The phone opens its page from the QR code, so no app is needed there. The window on the computer is a Svelte page inside Microsoft Edge WebView2, the rest is Rust and Tauri 2.
+
+The program used to be called “Крапля” (Kraplia), then FLIQ, so `kraplia` and `app.kraplia` still turn up inside. These are old internal names, and the settings of existing users depend on them.
+
+### Building
+
+It is built on Linux, straight for Windows. Checked on Ubuntu 24.04 with Rust 1.100, Node.js 22 and NSIS 3.09. Rust is installed with [rustup](https://rustup.rs), Node.js comes from [nodejs.org](https://nodejs.org). On a Windows computer the same should work in Ubuntu 24.04 inside WSL, but this has not been tried yet.
 
 ```sh
 sudo apt install g++-mingw-w64-x86-64-posix nsis
 rustup target add x86_64-pc-windows-gnu
 
-(cd ui && npm ci && npm run build)       # обидві сторінки: для вікна й для телефона
+(cd ui && npm ci && npm run build)       # both pages: for the window and for the phone
 (cd src-tauri && cargo build --release --target x86_64-pc-windows-gnu --features tauri/custom-protocol)
-setup/pack.sh                            # DROPPER-Setup.exe і DROPPER-Setup.zip
+setup/pack.sh                            # DROPPER-Setup.exe and DROPPER-Setup.zip
 ```
 
-Готова програма лежить у `src-tauri/target/x86_64-pc-windows-gnu/release/dropper.exe`. Поруч має бути `WebView2Loader.dll`: Cargo кладе його туди сам.
+The finished program is `src-tauri/target/x86_64-pc-windows-gnu/release/dropper.exe`. It needs `WebView2Loader.dll` next to it; Cargo puts it there by itself.
 
-Вікно можна дивитися й без програми: `cd ui && npx vite --mode demo`, далі `http://localhost:5198/?lang=uk&scene=receiving` (сцени перелічено в `ui/src/desktop/mock.ts`). Сторінку телефона показує справжній сервер без вікна:
+The window can also be seen without the program: `cd ui && npx vite --mode demo`, then `http://localhost:5198/?lang=en&scene=receiving` (the scenes are listed in `ui/src/desktop/mock.ts`). The page of the phone is shown by the real server without a window:
 
 ```sh
-LANGUAGE_CODE=uk cargo run --manifest-path core/Cargo.toml --example serve -- <папка для отриманих> [файли для телефона…]
+LANGUAGE_CODE=en cargo run --manifest-path core/Cargo.toml --example serve -- <folder for received files> [files for the phone…]
 ```
 
-## Що де лежить
+### What is where
 
-| Папка | Що в ній |
+| Folder | What is in it |
 |---|---|
-| `ui/src/desktop` | вікно на комп’ютері; `mock.ts` – вигадані сцени для браузера |
-| `ui/src/phone` | сторінка, яку відкриває телефон: `outbox.svelte.ts` надсилає файли, `link.svelte.ts` тримає зв’язок |
-| `ui/src/shared`, `ui/src/dash` | спільне для обох сторінок; спільний вигляд усіх програм Gamer Centre |
-| `ui/public-phone` | іконка й опис сторінки для початкового екрана телефона |
-| `core/src` | сервер без вікна: `server.rs` – з чим говорить телефон, `hub.rs` – що зараз у дорозі, `net.rs` – яка адреса видна телефонові, `zip.rs` – папка їде архівом |
-| `src-tauri/src` | програма: вікно, значок біля годинника, сповіщення; `firewall.rs` – правило брандмауера |
-| `setup` | інсталятор, спільний для всіх програм: сценарій `setup.nsi`, частина DROPPER у `apps/dropper.nsh`, вікно `gc.dll` (код у `gc.cpp`) |
-| `native` | художник вікна інсталятора: кольори, форми, шрифт |
-| `tools/licenses.py` | збирає ліцензії чужих частин у `src-tauri/windows/licenses.txt` |
+| `ui/src/desktop` | the window on the computer; `mock.ts` holds made-up scenes for the browser |
+| `ui/src/phone` | the page the phone opens: `outbox.svelte.ts` sends files, `link.svelte.ts` keeps the connection |
+| `ui/src/shared`, `ui/src/dash` | what both pages share; the look shared by all Gamer Centre programs |
+| `ui/public-phone` | the icon and the description of the page for the phone’s Home Screen |
+| `core/src` | the server without a window: `server.rs` is what the phone talks to, `hub.rs` is what is on the way now, `net.rs` is the address the phone can see, `zip.rs` sends a folder as an archive |
+| `src-tauri/src` | the program: the window, the icon next to the clock, notifications; `firewall.rs` is the firewall rule |
+| `setup` | the installer, shared by all the programs: the script `setup.nsi`, the part of DROPPER in `apps/dropper.nsh`, the window `gc.dll` (code in `gc.cpp`) |
+| `native` | what draws the window of the installer: colours, shapes, font |
+| `tools/licenses.py` | gathers the licences of third-party parts into `src-tauri/windows/licenses.txt` |
 
-Сторінка телефона потрапляє всередину програми під час збирання `core`, тому спершу завжди `npm run build`.
+The page of the phone gets into the program while `core` is being built, so `npm run build` always comes first.
 
-## Як змінювати
+### Changing things
 
-- Слова п’ятьма мовами: `ui/src/desktop/words.ts` (вікно), `ui/src/phone/words.ts` (телефон), `src-tauri/src/words.rs` і `core/src/words.rs`.
-- Кольори: `ui/src/dash/theme.css` і `ui/src/phone/theme.css`. Іконка: `src-tauri/icons` та `ui/public-phone`.
-- Номер версії: `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml`, `ui/package.json`, `setup/pack.sh`.
-- Слова, кольори, знаки й інсталятор для всіх програм разом робить папка `dash` з окремого архіву `DASH-source.zip`.
+- Words in five languages: `ui/src/desktop/words.ts` (the window), `ui/src/phone/words.ts` (the phone), `src-tauri/src/words.rs` and `core/src/words.rs`.
+- Colours: `ui/src/dash/theme.css` and `ui/src/phone/theme.css`. Icon: `src-tauri/icons` and `ui/public-phone`.
+- Version number: `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml`, `ui/package.json`, `setup/pack.sh`.
+- Words, colours, marks and the installer are made for all the programs at once by the `dash` folder of a separate archive, `DASH-source.zip`, which is not part of this repository.
 
-## Перевірки
+### Checks
 
-На Linux вони потребують ще кількох пакетів:
+On Linux they need a few more packages:
 
 ```sh
 sudo apt install g++ libwebkit2gtk-4.1-dev librsvg2-dev libayatana-appindicator3-dev libxdo-dev
 
-cargo test --manifest-path core/Cargo.toml         # телефон надсилає й забирає файли, зв’язок уривається й повертається
+cargo test --manifest-path core/Cargo.toml         # the phone sends and takes files, the connection breaks and comes back
 cargo test --manifest-path src-tauri/Cargo.toml
 ```
 
-## Де програма лежить на комп’ютері
+### Where it lives on a computer
 
-- Програма: `C:\Program Files\DROPPER`. Інсталятор просить прав адміністратора, бо додає правило брандмауера: пропускати до DROPPER пристрої домашньої мережі
-- Налаштування: `%LOCALAPPDATA%\app.kraplia`
-- Мова: `HKCU\Software\Gamer Centre\DROPPER`, значення `Language` (`en`, `uk`, `ru`, `ro`, `he`); без нього програма говорить англійською
+- Program: `C:\Program Files\DROPPER`. The installer asks for administrator rights because it adds a firewall rule that lets devices of the home network reach DROPPER
+- Settings: `%LOCALAPPDATA%\app.kraplia`
+- Language: `HKCU\Software\Gamer Centre\DROPPER`, value `Language` (`en`, `uk`, `ru`, `ro`, `he`); without it the program speaks English
 
-## Чужі частини
+### Third-party parts
 
-Їхні ліцензії зібрано в `src-tauri/windows/licenses.txt`: Tauri, axum та інші бібліотеки Rust, uqr, шрифти Exo 2 і Rubik, значки Phosphor, Svelte.
+Their licences are gathered in [`src-tauri/windows/licenses.txt`](src-tauri/windows/licenses.txt): Tauri, axum and other Rust libraries, uqr, the fonts Exo 2 and Rubik, Phosphor icons, Svelte.
