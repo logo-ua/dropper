@@ -28,6 +28,7 @@ If the browser refuses to keep an `.exe` file, take [the same installer in a ZIP
 - **A lost connection.** If it breaks while the phone is sending, the file goes on from where it stopped.
 - **Only those you let in.** The address in the code is secret. Replace the code, and phones with the old one lose access.
 - **Straight from Explorer.** Right-click a file and choose “Send to”, then DROPPER.
+- **Open source.** The code is published under the MIT License.
 
 ## What goes online
 
@@ -107,3 +108,7 @@ cargo test --manifest-path src-tauri/Cargo.toml
 ### Third-party parts
 
 Their licences are gathered in [`src-tauri/windows/licenses.txt`](src-tauri/windows/licenses.txt): Tauri, axum and other Rust libraries, uqr, the fonts Exo 2 and Rubik, Phosphor icons, Svelte.
+
+### Licence
+
+The code of DROPPER is under the [MIT License](LICENSE): you may use it, change it and pass it on, as long as that text stays with it. Third-party parts keep their own licences, listed above.
