@@ -1,0 +1,6 @@
+@import '../dash/theme.css';
+@import '../dash/dash.css';
+
+:root {
+  --glow: color-mix(in srgb, var(--sig-1) 50%, transparent);
+}

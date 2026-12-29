@@ -1,0 +1,55 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "DROPPER",
+  "mainBinaryName": "dropper",
+  "version": "2.2.0",
+  "identifier": "app.kraplia",
+  "build": {
+    "frontendDist": "../ui/dist",
+    "beforeBuildCommand": {
+      "script": "npm run build",
+      "cwd": "../ui"
+    }
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "create": false,
+        "title": "DROPPER",
+        "width": 400,
+        "height": 640,
+        "minWidth": 360,
+        "minHeight": 560,
+        "center": true,
+        "visible": false,
+        "decorations": false,
+        "shadow": true,
+        "theme": "Dark",
+        "backgroundColor": "#03060a",
+        "maximizable": false,
+        "dragDropEnabled": true,
+        "browserAcceleratorKeys": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": false,
+    "publisher": "Gamer Centre",
+    "copyright": "© 2026 Gamer Centre",
+    "category": "Utility",
+    "shortDescription": "Files between iPhone/Android and computer",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "resources": {
+      "windows/licenses.txt": "licenses.txt"
+    }
+  }
+}

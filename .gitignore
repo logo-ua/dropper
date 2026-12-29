@@ -1,0 +1,6 @@
+# what building leaves behind
+target/
+/src-tauri/gen/
+node_modules/
+/ui/dist*/
+/DROPPER-Setup.*

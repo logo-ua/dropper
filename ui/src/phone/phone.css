@@ -1,0 +1,189 @@
+/* The same look as in the window, written so that older versions of Safari
+   understand all of it: no mixed colours, corners cut with clip-path. */
+@font-face {
+  font-family: 'Exo 2';
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../dash/fonts/exo-2-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Exo 2';
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../dash/fonts/exo-2-cyrillic-wght-normal.woff2') format('woff2');
+  unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116;
+}
+@font-face {
+  font-family: 'Exo 2';
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../dash/fonts/exo-2-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+100-130, U+132-148, U+14A-151, U+154-17E, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1C4-1CC, U+1E6-1E7, U+1EA-1EB, U+1FA-21B,
+    U+22A-22D, U+230-233, U+237, U+259, U+2BB-2BC, U+2C7-2CC, U+2DD, U+1E80-1E85, U+1E9E, U+20AC, U+20B4;
+}
+@font-face {
+  font-family: 'Exo 2';
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../dash/fonts/rubik-hebrew-wght-normal.woff2') format('woff2');
+  unicode-range: U+307-308, U+590-5FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+
+:root {
+  --flow: 90deg;
+  --danger: #ff6a5e;
+  color-scheme: dark;
+}
+
+:root[dir='rtl'] {
+  --flow: -90deg;
+}
+/* a name goes its own way, but begins where everything else does */
+[dir='auto'] {
+  text-align: left;
+}
+:root[dir='rtl'] [dir='auto'] {
+  text-align: right;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--void);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 400 17px/1.35 'Exo 2', -apple-system, system-ui, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+button {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+p,
+h1,
+h2,
+h3,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 2px solid var(--sig-2);
+  outline-offset: 2px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Two corners are cut; the thin edge is the ground behind the filling. */
+.pill,
+.big {
+  --cut: 11px;
+  position: relative;
+  z-index: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  background: var(--major);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.pill::before,
+.big::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  clip-path: polygon(
+    calc(var(--cut) - 0.4px) 0,
+    100% 0,
+    100% calc(100% - var(--cut) + 0.4px),
+    calc(100% - var(--cut) + 0.4px) 100%,
+    0 100%,
+    0 calc(var(--cut) - 0.4px)
+  );
+  background: linear-gradient(135deg, var(--facet-4), var(--facet-1));
+}
+.pill {
+  height: 40px;
+  padding: 0 16px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.big {
+  --cut: 15px;
+  display: flex;
+  height: 56px;
+  padding: 0 22px;
+  font-size: 18px;
+  font-weight: 500;
+}
+.big.primary {
+  background: linear-gradient(131deg, var(--go) 62%, var(--go-deep) calc(62% + 0.7px));
+  color: var(--on-go);
+  font-weight: 650;
+}
+.big.primary::before {
+  background: none;
+}
+.pill:active,
+.big:active {
+  opacity: 0.66;
+}
+
+/* the other two corners where the window begins on the right */
+[dir='rtl'] .pill,
+[dir='rtl'] .big {
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+}
+[dir='rtl'] .pill::before,
+[dir='rtl'] .big::before {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cut) + 0.4px) 0,
+    100% calc(var(--cut) - 0.4px),
+    100% 100%,
+    calc(var(--cut) - 0.4px) 100%,
+    0 calc(100% - var(--cut) + 0.4px)
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

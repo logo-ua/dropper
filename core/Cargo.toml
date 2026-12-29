@@ -1,0 +1,27 @@
+[package]
+name = "kraplia-core"
+version = "1.0.0"
+edition = "2021"
+publish = false
+description = "Moves files between this computer and a phone on the same network"
+
+[dependencies]
+async-stream = "0.3"
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "query", "tokio"] }
+bytes = "1"
+crc32fast = "1"
+fs4 = "0.13"
+futures-util = { version = "0.3", default-features = false }
+getrandom = "0.3"
+mdns-sd = { version = "0.23", default-features = false }
+mime_guess = "2"
+netdev = { version = "0.48", default-features = false, features = ["gateway"] }
+percent-encoding = "2"
+rust-embed = "8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["fs", "io-util", "macros", "net", "rt-multi-thread", "sync", "time"] }
+
+[dev-dependencies]
+tempfile = "3"
+ureq = { version = "3", default-features = false }
