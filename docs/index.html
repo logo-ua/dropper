@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>!function(){var s;try{s=localStorage.getItem('gc-lang')}catch(e){}var n=(navigator.languages||[navigator.language||'en']).map(function(x){return x.slice(0,2).toLowerCase()}).filter(function(x){return x==='en'||x==='uk'})[0];if((s||n)==='uk'&&!/[?&]lang=en/.test(location.search))location.replace('uk/'+location.hash)}()</script>
+<script>!function(){var s;try{s=localStorage.getItem('gc-lang')}catch(e){}s=s||(navigator.languages||[navigator.language||'en']).map(function(x){return x.slice(0,2).toLowerCase()}).filter(function(x){return/^(en|uk|ru)$/.test(x)})[0];if(/^(uk|ru)$/.test(s)&&!/[?&]lang=en/.test(location.search))location.replace(s+'/'+location.hash)}()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DROPPER: files between your phone and Windows</title>
 <meta name="description" content="Send photos, videos and files between iPhone or Android and a Windows computer over your own Wi-Fi. Scan a QR code, nothing to install on the phone.">
@@ -10,6 +10,7 @@
 <link rel="canonical" href="https://logo-ua.github.io/dropper/">
 <link rel="alternate" hreflang="en" href="https://logo-ua.github.io/dropper/">
 <link rel="alternate" hreflang="uk" href="https://logo-ua.github.io/dropper/uk/">
+<link rel="alternate" hreflang="ru" href="https://logo-ua.github.io/dropper/ru/">
 <link rel="alternate" hreflang="x-default" href="https://logo-ua.github.io/dropper/">
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon.png">
@@ -31,7 +32,7 @@
 <header class="top"><div class="in">
 <a class="home" href="./" aria-label="DROPPER"><img src="icon.svg" alt="" width="32" height="32"><svg class="mark" viewBox="-.5 0 132.7 20.6" stroke-width="2.4" aria-hidden="true"><g transform="translate(0 0)"><path pathLength="1" style="--n:0" d="M1.2 1.2h8.4l5.2 5.2v7.2l-5.2 5.2H1.2z"/></g><g transform="translate(20.6 0)"><path pathLength="1" style="--n:1" d="M1.2 20V1.2h8.9l3.4 3.3v3.7l-3.4 3.3H1.2M8.3 11.5 13.8 20"/></g><g transform="translate(39.7 0)"><path class="lit" pathLength="1" style="--n:2" d="M4.9 1.2h6.2l3.7 3.7v10.2l-3.7 3.7H4.9l-3.7-3.7V4.9z"/></g><g transform="translate(60.3 0)"><path pathLength="1" style="--n:3" d="M1.2 20V1.2h8.9l3.4 3.3v3.9l-3.4 3.3H1.2"/></g><g transform="translate(79.6 0)"><path pathLength="1" style="--n:4" d="M1.2 20V1.2h8.9l3.4 3.3v3.9l-3.4 3.3H1.2"/></g><g transform="translate(98.9 0)"><path pathLength="1" style="--n:5" d="M13.2 1.2H1.2v17.6h12M1.2 10h9.9"/></g><g transform="translate(116.7 0)"><path pathLength="1" style="--n:6" d="M1.2 20V1.2h8.9l3.4 3.3v3.7l-3.4 3.3H1.2M8.3 11.5 13.8 20"/></g></svg></a>
 <a class="quiet" href="https://github.com/logo-ua/dropper">Source code</a>
-<nav class="lang" aria-label="Language"><a href="./?lang=en" hreflang="en" lang="en" aria-current="page">EN</a><a href="uk/" hreflang="uk" lang="uk">UA</a></nav>
+<nav class="lang" aria-label="Language"><a href="./?lang=en" hreflang="en" lang="en" aria-current="page">EN</a><a href="uk/" hreflang="uk" lang="uk">UA</a><a href="ru/" hreflang="ru" lang="ru">RU</a></nav>
 <a class="btn small" href="download/DROPPER-Setup.exe" download>Download</a>
 </div></header>
 <main>

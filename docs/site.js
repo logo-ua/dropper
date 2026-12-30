@@ -96,7 +96,8 @@
 /* DROPPER: the window and, beside it, the page on the phone. Files that do not exist travel between them. */
 {
   const { nap, one } = gcTools
-  const MB = 1048576, uk = GC.lang === 'uk'
+  const MB = 1048576
+  const [slides, film] = { en: ['Slides.pptx', 'Holiday.mp4'], uk: ['Презентація.pptx', 'Відпустка.mp4'], ru: ['Презентация.pptx', 'Отпуск.mp4'] }[GC.lang]
   // the code in the window leads somewhere: to this very page
   const here = one('link[rel=canonical]').href
   let id = 100
@@ -132,7 +133,7 @@
       const inward = n === 1, batch = { id: ++id, count: 3, size: 0 }
       const list = inward
         ? [item('in', 'IMG_0420.jpeg', 'image', 3.1, batch), item('in', 'IMG_0421.jpeg', 'image', 3.4, batch), item('in', 'IMG_0422.MOV', 'video', 96, batch)]
-        : [item('out', uk ? 'Презентація.pptx' : 'Slides.pptx', 'book', 14, { id: 0, count: 1, size: 14 * MB }), item('out', uk ? 'Відпустка.mp4' : 'Holiday.mp4', 'video', 88, { id: 0, count: 1, size: 88 * MB })]
+        : [item('out', slides, 'book', 14, { id: 0, count: 1, size: 14 * MB }), item('out', film, 'video', 88, { id: 0, count: 1, size: 88 * MB })]
       batch.size = list.reduce((a, i) => a + i.size, 0)
       const whole = batch.size
       const tell = () => {
